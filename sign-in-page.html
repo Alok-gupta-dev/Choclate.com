@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+    <div class="loginpage">
+        <h1 class="signinpage-h1">Sign in </h1>
+        <form action="home.html" class="login-page-form">
+        <input type="text" placeholder="Your Name*" class="username" required  id="login-user" />
+        <input type="email" placeholder="Your Email*" class="useremail" required id="user-email" />
+        <input type="tel" placeholder="Your contact*" class="usercontact" id="login_contact" required />
+        <a href="home.html"> <input type="submit" value="Sign In" class="sigin-btn" onclick="return validation()"></a>
+         <p class="login-in-option">have an account, <a href="login-page.html">Login</a></p>
+         <p><a href="home.html" class="skip">Skip it</a></p>
+        </form>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" >
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" >
+  <title>Contact - ChocoLand</title>
+  <link rel="stylesheet" href="style.css" >
+</head>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+    const hamburger = document.querySelector(".hamburger");
+    const mobileMenu = document.querySelector(".mobile-menu");
+
+    // Toggle mobile menu
+    hamburger.addEventListener("click", () => {
+        mobileMenu.style.display = mobileMenu.style.display === "flex" ? "none" : "flex";
+    });
+
+    // Toggle main dropdown
+    document.querySelectorAll(".mobile-dropdown-toggle").forEach(function(toggle) {
+        toggle.addEventListener("click", function(e) {
+            e.preventDefault();
+            const menu = this.nextElementSibling;
+            menu.style.display = menu.style.display === "block" ? "none" : "block";
+        });
+    });
+
+    // Toggle nested dropdown
+    document.querySelectorAll(".nested-toggle").forEach(function(toggle) {
+        toggle.addEventListener("click", function(e) {
+            e.preventDefault();
+            const nestedMenu = this.nextElementSibling;
+            nestedMenu.style.display = nestedMenu.style.display === "block" ? "none" : "block";
+        });
+    });
+});
+</script>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <nav class="navbar">
+      <div class="img"></div>
+
+      <div class="links">
+        <li class="home link"><a href="home.html" class="homepage link" id="nav-home">Home</a></li>
+
+        <li class="flavour link dropdown">
+          <a href="" class="flavourpage link" id="nav-flavour">Flavours</a>
+          <ul class="dropdown-menu">
+        <li><a href="falvour.html#dark_choclate">Dark Chocolate</a></li>
+        <li><a href="falvour.html#milk_choclate">Milk Chocolate</a></li>
+        <li><a href="falvour.html#Strawberry">Strawberry</a></li>
+        <li><a href="falvour.html#hazelnut">Hazelnut</a></li>
+        <li><a href="falvour.html#Caramel">Caramel</a></li>
+    </ul>
+        </li>
+
+        <li class="contact link"><a href="contact.html" class="contactpage link" id="nav-contact">Contact us</a></li>
+      </div>
+
+     <a href="cart.html">
+                <div class="cartlogo">
+             <input  id="cartNumber" value="0" min="0" max="30" readonly>
+            </div>
+            </a>
+       <a href="product-order-page.html"><button class="order-btn">Order Now</button></a>
+      <a href="user.html"><div class="nav-account"></div></a>
+     <!-- Hamburger -->
+<div class="hamburger"></div>
+
+<!-- Mobile Menu -->
+<nav class="mobile-menu">
+    <ul>
+        <li><a href="home.html">Home</a></li>
+        <li class="mobile-dropdown">
+            <a href="#" class="mobile-dropdown-toggle">Flavour ▾</a>
+            <ul class="mobile-dropdown-menu">
+                <li><a href="falvour.html#dark_choclate">Dark Chocolate</a></li>
+                <li><a href="falvour.html#milk_choclate">Milk Chocolate</a></li>
+                <li class="nested-dropdown">
+                    <a href="#" class="nested-toggle">Special Flavours ▸</a>
+                    <ul class="nested-menu">
+                        <li><a href="falvour.html#Strawberry">Strawberry</a></li>
+                        <li><a href="falvour.html#hazelnut">Hazelnut</a></li>
+                        <li><a href="falvour.html#Caramel">Caramel</a></li>
+                    </ul>
+                </li>
+                <li><a href="falvour.html#milk_choclate">White Chocolate</a></li>
+            </ul>
+        </li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="user.html">Account</a></li>
+    </ul>
+</nav>
+    </nav>
+  </header>
+
+  <!-- CONTACT HERO -->
+  <section class="home-hero-section"></section>
+
+  <!-- CONTACT FORM -->
+  <section class="contact-section">
+    <div class="contact-card">
+      <h2>Contact Us</h2>
+      <p>Have questions? Send us a message!</p>
+
+      <form class="contact-form">
+        <input type="text" placeholder="Your Name" required />
+        <input type="email" placeholder="Your Email" required />
+        <textarea rows="5" placeholder="Your Message" required></textarea>
+        <button class="contact-btn" type="submit">Send Message</button>
+      </form>
+
+      <div class="contact-info">
+        <p><strong>Email:</strong> support@chocoland.com</p>
+        <p><strong>Phone:</strong> +1 234 567 890</p>
+        <p><strong>Address:</strong> 123 Chocolate Street, Sweet City</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCROLL SECTION -->
+<section class="bottom-last-section">
+        <div class="linear-blocks"  id="crimg1"></div>
+        <div class="linear-blocks" id="hzimg2"></div>
+        <div class="linear-blocks"  id="stimg3"></div>
+        <div class="linear-blocks" id="mcimg2"></div>
+        <div class="linear-blocks" id="dkimg3"></div>
+        <div class="linear-blocks" id="mcimg3"></div>
+    </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section">
+       <h3>The Functional Chocolate 🍫 <br>Company</h3>
+        <p>
+          Premium handcrafted chocolates made with love and the finest ingredients.
+        </p>
+      </div>
+
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="falvour.html">Flavours</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="product-order-page.html">Order Now</a></li>
+                <li><a href="user.html">Your Account</a></li>
+            </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Contact</h4>
+        <p>Email: support@chocoland.com</p>
+        <p>Phone: +1 234 567 890</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Functional Chocolate. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

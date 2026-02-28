@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">    
+<head>   
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Functional Chocolate</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="">
+</head>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+    const hamburger = document.querySelector(".hamburger");
+    const mobileMenu = document.querySelector(".mobile-menu");
+
+    // Toggle mobile menu
+    hamburger.addEventListener("click", () => {
+        mobileMenu.style.display = mobileMenu.style.display === "flex" ? "none" : "flex";
+    });
+
+    // Toggle main dropdown
+    document.querySelectorAll(".mobile-dropdown-toggle").forEach(function(toggle) {
+        toggle.addEventListener("click", function(e) {
+            e.preventDefault();
+            const menu = this.nextElementSibling;
+            menu.style.display = menu.style.display === "block" ? "none" : "block";
+        });
+    });
+
+    // Toggle nested dropdown
+    document.querySelectorAll(".nested-toggle").forEach(function(toggle) {
+        toggle.addEventListener("click", function(e) {
+            e.preventDefault();
+            const nestedMenu = this.nextElementSibling;
+            nestedMenu.style.display = nestedMenu.style.display === "block" ? "none" : "block";
+        });
+    });
+});
+</script>
+<body>   
+    <header>
+        <nav class="navbar">
+            <div class="img"></div>
+            <div class="links">
+                <li class="home link"><a href="home.html" class="homepage link" id="nav-home">Home</a></li>
+                <!-- <li class="flavour link"><a href="#"  class="flavourpage link">Flavours</a></li> -->
+                 <li class="flavour link dropdown">
+              <a href="" class="flavourpage link" id="nav-flavour">Flavours</a>
+
+    <ul class="dropdown-menu">
+        <li><a href="falvour.html#dark_choclate">Dark Chocolate</a></li>
+        <li><a href="falvour.html#milk_choclate">Milk Chocolate</a></li>
+        <li><a href="falvour.html#Strawberry">Strawberry</a></li>
+        <li><a href="falvour.html#hazelnut">Hazelnut</a></li>
+        <li><a href="falvour.html#Caramel">Caramel</a></li>
+    </ul>
+</li>
+
+                <li class="contact link"><a href="contact.html" class="contactpage link" id="nav-contact">Contact us</a></li>
+
+            </div>
+            <a href="cart.html">
+                <div class="cartlogo">
+            <input  id="cartNumber" value="0" min="0" max="30" readonly>
+            </div>
+            </a>
+            <a href="product-order-page.html"><button class="order-btn">Order Now</button></a>
+            <a href="user.html"><div class="nav-account"></div></a>
+<!-- Hamburger -->
+<div class="hamburger"></div>
+
+<!-- Mobile Menu -->
+<nav class="mobile-menu">
+    <ul>
+        <li><a href="home.html">Home</a></li>
+        <li class="mobile-dropdown">
+            <a href="#" class="mobile-dropdown-toggle">Flavour ▾</a>
+            <ul class="mobile-dropdown-menu">
+                <li><a href="falvour.html#dark_choclate">Dark Chocolate</a></li>
+                <li><a href="falvour.html#milk_choclate">Milk Chocolate</a></li>
+                <li class="nested-dropdown">
+                    <a href="#" class="nested-toggle">Special Flavours ▸</a>
+                    <ul class="nested-menu">
+                        <li><a href="falvour.html#Strawberry">Strawberry</a></li>
+                        <li><a href="falvour.html#hazelnut">Hazelnut</a></li>
+                        <li><a href="falvour.html#Caramel">Caramel</a></li>
+                    </ul>
+                </li>
+                <li><a href="falvour.html#milk_choclate">White Chocolate</a></li>
+            </ul>
+        </li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="user.html">Account</a></li>
+    </ul>
+</nav>
+        </nav>
+    </header>
+    <section class="home-hero-section"></section>
+    <section class="bottom-home-hero-section">
+        <div class="chocolate-boxes">
+            <div class="choco-img" id="bgim1"></div>
+            <div class="choco-img-detailed">
+                <p class="choco-img-detailed-price">₹199</p>
+                <p class="choco-img-name">caramel</p>
+                <p class="choco-img-detailed-price-description">Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusamus culpa sed non quo nam exercitationem error laborum sequi, fugit ut? Laborum officiis magni dolo
+                </p>
+                <a href="product-order-page.html"><button class="choco-order-btn">Order Now</button></a>
+                <button class="choco-cart-btn" onclick="add_to_cart()">Add to Cart</button>
+            </div>
+        </div>
+         <div class="chocolate-boxes">
+            <div class="choco-img" id="bgim2"></div>
+            <div class="choco-img-detailed">
+                <p class="choco-img-detailed-price">₹159</p>
+                <p class="choco-img-name">Dark choclate</p>
+                <p class="choco-img-detailed-price-description">Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusamus culpa sed non quo nam exercitationem error laborum sequi, fugit ut? Laborum officiis magni dolo
+                </p>
+                <a href="product-order-page.html"><button class="choco-order-btn">Order Now</button></a>
+                <button class="choco-cart-btn" onclick="add_to_cart()">Add to Cart</button>
+            </div>
+        </div>
+         <div class="chocolate-boxes">
+            <div class="choco-img" id="bgim3"></div>
+            <div class="choco-img-detailed">
+                <p class="choco-img-detailed-price">₹99</p>
+                <p class="choco-img-name">rasperry</p>
+                <p class="choco-img-detailed-price-description">Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusamus culpa sed non quo nam exercitationem error laborum sequi, fugit ut? Laborum officiis magni dolo
+                </p>
+                <a href="product-order-page.html"><button class="choco-order-btn">Order Now</button></a>
+                <button class="choco-cart-btn" onclick="add_to_cart()">Add to Cart</button>
+            </div>
+        </div>
+         <div class="chocolate-boxes">
+            <div class="choco-img"id="bgim4"></div>
+            <div class="choco-img-detailed">
+                <p class="choco-img-detailed-price">₹399</p>
+                <p class="choco-img-name">Dark~coca</p>
+                <p class="choco-img-detailed-price-description">Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusamus culpa sed non quo nam exercitationem error laborum sequi, fugit ut? Laborum officiis magni dolo
+                </p>
+                <a href="product-order-page.html"><button class="choco-order-btn">Order Now</button></a>
+                <button class="choco-cart-btn" onclick="add_to_cart()">Add to Cart</button>
+            </div>
+        </div>
+         <div class="chocolate-boxes">
+            <div class="choco-img" id="bgim5"></div>
+            <div class="choco-img-detailed">
+                <p class="choco-img-detailed-price">₹49</p>
+                <p class="choco-img-name">caramel~rasperry</p>
+                <p class="choco-img-detailed-price-description">Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusamus culpa sed non quo nam exercitationem error laborum sequi, fugit ut? Laborum officiis magni dolo
+                </p>
+               <a href="product-order-page.html"><button class="choco-order-btn">Order Now</button></a>
+                <button class="choco-cart-btn" onclick="add_to_cart()">Add to Cart</button>
+            </div>
+        </div>
+         <div class="chocolate-boxes">
+            <div class="choco-img" id="bgim6"></div>
+            <div class="choco-img-detailed">
+                <p class="choco-img-detailed-price">₹99</p>
+                <p class="choco-img-name">Solid dark coca</p>
+                <p class="choco-img-detailed-price-description">Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusamus culpa sed non quo nam exercitationem error laborum sequi, fugit ut? Laborum officiis magni dolo
+                </p>
+                <a href="product-order-page.html"><button class="choco-order-btn">Order Now</button></a>
+                <button class="choco-cart-btn" onclick="add_to_cart()">Add to Cart</button>
+            </div>
+        </div>
+         <div class="chocolate-boxes">
+            <div class="choco-img "id="bgim7"></div>
+            <div class="choco-img-detailed">
+                <p class="choco-img-detailed-price">₹299</p>
+                <p class="choco-img-name">Milk choclate</p>
+                <p class="choco-img-detailed-price-description">Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusamus culpa sed non quo nam exercitationem error laborum sequi, fugit ut? Laborum officiis magni dolo
+                </p>
+               <a href="product-order-page.html"><button class="choco-order-btn">Order Now</button></a>
+                <button class="choco-cart-btn" onclick="add_to_cart()">Add to Cart</button>
+            </div>
+        </div>
+         <div class="chocolate-boxes">
+            <div class="choco-img"  id="bgim8"></div>
+            <div class="choco-img-detailed">
+                <p class="choco-img-detailed-price">₹79</p>
+                <p class="choco-img-name">Smooth milk~berry </p>
+                <p class="choco-img-detailed-price-description">Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusamus culpa sed non quo nam exercitationem error laborum sequi, fugit ut? Laborum officiis magni dolo
+                </p>
+            <a href="product-order-page.html"><button class="choco-order-btn">Order Now</button></a>
+                <button class="choco-cart-btn" onclick="add_to_cart()">Add to Cart</button>
+            </div>
+        </div>
+         <div class="chocolate-boxes">
+            <div class="choco-img" id="bgim9"></div>
+            <div class="choco-img-detailed">
+                <p class="choco-img-detailed-price">₹139</p>
+                <p class="choco-img-name"> Dark Milky</p>
+                <p class="choco-img-detailed-price-description">Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusamus culpa sed non quo nam exercitationem error laborum sequi, fugit ut? Laborum officiis magni dolo
+                </p>
+               <a href="product-order-page.html"><button class="choco-order-btn">Order Now</button></a>
+                <button class="choco-cart-btn" onclick="add_to_cart()">Add to Cart</button>
+            </div>
+        </div>
+         <div class="chocolate-boxes">
+            <div class="choco-img" id="bgim10"></div>
+            <div class="choco-img-detailed">
+                <p class="choco-img-detailed-price">₹69</p>
+                <p class="choco-img-name">Strawberry</p>
+                <p class="choco-img-detailed-price-description">Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusamus culpa sed non quo nam exercitationem error laborum sequi, fugit ut? Laborum officiis magni dolo
+                </p>
+               <a href="product-order-page.html"><button class="choco-order-btn">Order Now</button></a>
+                <button class="choco-cart-btn" onclick="add_to_cart()">Add to Cart</button>
+            </div>
+        </div>
+        
+    </section>
+    <section class="bottom-last-section">
+        <div class="linear-blocks"  id="crimg1"></div>
+        <div class="linear-blocks" id="hzimg2"></div>
+        <div class="linear-blocks"  id="stimg3"></div>
+        <div class="linear-blocks" id="mcimg2"></div>
+        <div class="linear-blocks" id="dkimg3"></div>
+        <div class="linear-blocks" id="mcimg3"></div>
+    </section>
+    <!-- <footer>
+        <div class="footer-list">
+            
+        </div>
+        <div class="footer-list"></div>
+    </footer> -->
+    <footer class="footer">
+    <div class="footer-container">
+        <!-- Brand / About -->
+        <div class="footer-section">
+            <h3>The Functional Chocolate 🍫 <br>Company</h3>
+            <p>
+                Premium handcrafted chocolates made with love and the finest ingredients.
+            </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="falvour.html">Flavours</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="product-order-page.html">Order Now</a></li>
+                <li><a href="user.html">Your Account</a></li>
+            </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="footer-section">
+            <h4>Contact</h4>
+            <p>Email: support@chocoland.com</p>
+            <p>Phone: +1 234 567 890</p>
+        </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+        <p>© 2026 Functional Chocolate. All rights reserved.</p>
+    </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
+
